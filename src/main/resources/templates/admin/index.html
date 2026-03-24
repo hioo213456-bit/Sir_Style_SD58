@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/admin-layout.html}"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Page Title Animation */
+        .page-title {
+            color: #2c3e50;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(-10px);
+            animation: slideDown 0.5s ease-out forwards;
+        }
+
+        @keyframes slideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container styling */
+        .content {
+            padding: 30px 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f0;
+        }
+
+        .page-header h3 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin: 0;
+        }
+
+        .breadcrumb-item {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .breadcrumb-item.active {
+            color: #3498db;
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border-color: #e0e0e0;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stats-card:hover::before {
+            opacity: 1;
+        }
+
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-icon i {
+            font-size: 28px;
+            color: #3498db;
+        }
+
+        .stats-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .stats-label {
+            font-size: 14px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        /* Alert styling */
+        .alert-custom {
+            background: white;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-icon {
+            width: 40px;
+            height: 40px;
+            background: #fff3cd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .alert-icon i {
+            color: #856404;
+            font-size: 20px;
+        }
+
+        .alert-content {
+            flex: 1;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .alert-content strong {
+            font-weight: 600;
+            color: #856404;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px 15px;
+            }
+
+            .stats-value {
+                font-size: 28px;
+            }
+
+            .stats-card {
+                padding: 20px;
+            }
+        }
+
+        /* Loading animation for numbers */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats-value {
+            animation: countUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body>
+<div class="main-wrapper" layout:fragment="content">
+    <div class="content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h3 class="page-title">Xin chào admin</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item">Trang chủ</li>
+                <li class="breadcrumb-item active">Dashboard</li>
+            </ul>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row g-4">
+            <div class="col-xl-4 col-md-6">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stats-value" th:text="${totalBillQuantity}">0</div>
+                    <div class="stats-label">Tổng số đơn hàng</div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stats-value" th:text="${#numbers.formatDecimal(revenue, 0, 'POINT', 0, 'COMMA') + 'đ'}">0đ</div>
+                    <div class="stats-label">Tổng doanh thu</div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stats-value" th:text="${totalProduct}">0</div>
+                    <div class="stats-label">Sản phẩm hiện có</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Notice -->
+        <div class="alert-custom">
+            <div class="alert-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="alert-content">
+                <strong>Lưu ý:</strong> Nhân viên không có quyền truy cập vào Quản Lý Khuyến Mãi và Quản Lý Tài Khoản
+            </div>
+        </div>
+
+        <!-- Chart Section (if needed) -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <canvas id="userChart" style="background: white; border-radius: 12px; padding: 20px; border: 1px solid #f0f0f0;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            let userStatistics = [];
+
+            getData();
+            callApiStatisticOrder();
+
+            async function getData() {
+                await $.ajax({
+                    type: 'GET',
+                    dataType: 'json',
+                    url: '/get-statistic-user-by-month',
+                    success: function (list) {
+                        userStatistics = list;
+                        let labels = [];
+                        let data = [];
+                        for (let i = 0; i < list.length; i++) {
+                            labels.push(list[i].month);
+                            data.push(list[i].userCount);
+                        }
+                        loadUserChart(labels, data);
+                    }
+                });
+            }
+
+            function loadUserChart(labels, data) {
+                const ctx = document.getElementById('userChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Số lượng người dùng',
+                            data: data,
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: '#f0f0f0'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</div>
+</body>
+</html>

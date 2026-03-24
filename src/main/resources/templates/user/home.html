@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{user/layout-user.html}">
+
+<head>
+    <title>SIR & STYLE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/fonts/font-awesome-4.7.0/css/font-awesome.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/fonts/iconic/css/material-design-iconic-font.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/fonts/linearicons-v1.0.0/icon-font.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/animate/animate.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/css-hamburgers/hamburgers.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/animsition/css/animsition.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/select2/select2.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/daterangepicker/daterangepicker.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/slick/slick.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/MagnificPopup/magnific-popup.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/vendor/perfect-scrollbar/perfect-scrollbar.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/util.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/main.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}">
+
+    <!-- Custom Styles -->
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --background-light: #f8f9fa;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Header */
+        .header-v3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: var(--shadow);
+        }
+
+        .main-menu > li > a {
+            color: white !important;
+            font-weight: 500;
+            position: relative;
+            padding: 10px 15px;
+            transition: var(--transition);
+        }
+
+        .main-menu > li > a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .main-menu > li > a:hover::after {
+            width: 80%;
+        }
+
+        /* Enhanced Carousel */
+        .carousel {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .carousel-item img {
+            max-height: 600px;
+            object-fit: cover;
+            filter: brightness(0.9);
+            transition: var(--transition);
+        }
+
+        .carousel-item:hover img {
+            filter: brightness(1);
+            transform: scale(1.02);
+        }
+
+        .carousel-caption {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            bottom: 20%;
+            animation: slideUp 1s ease;
+        }
+
+        .carousel-caption h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: blinkColor 3s infinite;
+        }
+
+        @keyframes blinkColor {
+            0%, 100% { color: #fff; }
+            25% { color: #ff6b6b; }
+            50% { color: #4ecdc4; }
+            75% { color: #ffeaa7; }
+        }
+
+        .carousel-caption p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, var(--secondary-color), #c0392b);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+            color: white;
+        }
+
+        /* Category Cards */
+        .categories {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .cat-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+        }
+
+        .cat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .image-holder {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .image-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cat-item:hover .image-holder img {
+            transform: scale(1.1);
+        }
+
+        .category-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .cat-item:hover .category-content {
+            transform: translateY(0);
+        }
+
+        .product-button a {
+            background: linear-gradient(135deg, var(--secondary-color), #c0392b);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .product-button a:hover {
+            background: transparent;
+            border-color: white;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Banner Section */
+        .sec-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+        }
+
+        .block1 {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .block1:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .block1 img {
+            transition: transform 0.5s ease;
+            filter: brightness(0.8);
+        }
+
+        .block1:hover img {
+            transform: scale(1.1);
+            filter: brightness(1);
+        }
+
+        .block1-txt {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .block1-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            animation: slideInLeft 0.5s ease;
+        }
+
+        .block1-info {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 20px;
+            animation: slideInRight 0.5s ease;
+        }
+
+        .block1-link {
+            background: white;
+            color: var(--primary-color) !important;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .block1-link:hover {
+            background: transparent;
+            border-color: white;
+            color: white !important;
+            transform: translateX(10px);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Chat Widget */
+        #chatBubble {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            }
+        }
+
+        #chatBubble:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        #chatContainer {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 350px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            overflow: hidden;
+            display: none;
+            animation: slideUp 0.3s ease;
+            z-index: 1000;
+        }
+
+        #chatHeader {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chatWindow {
+            height: 300px;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            margin: 10px 0;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-bot {
+            background: white;
+            color: var(--text-dark);
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        #inputArea {
+            display: flex;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        #userInput {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        #userInput:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        #inputArea button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin-left: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        #inputArea button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Back to Top Button */
+        .btn-back-to-top {
+            position: fixed;
+            bottom: 120px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .btn-back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            bottom: 30px;
+        }
+
+        .btn-back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .carousel-caption h2 {
+                font-size: 2rem;
+            }
+
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+
+            .block1-name {
+                font-size: 1.8rem;
+            }
+
+            #chatContainer {
+                width: 300px;
+                right: 15px;
+            }
+
+            #chatBubble {
+                width: 60px;
+                height: 60px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease forwards;
+            animation-delay: 1s;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+
+<body class="animsition">
+<!-- Loading Animation -->
+<div class="loading">
+    <div class="loader"></div>
+</div>
+
+<!-- Header -->
+<header class="header-v3">
+    <!-- Header desktop -->
+    <div class="container-menu-desktop trans-03">
+        <div class="wrap-menu-desktop">
+            <nav class="limiter-menu-desktop p-l-45">
+                <!-- Logo desktop -->
+                <a th:href="@{/}" class="logo">
+                    <img src="/images/icons/logo-02.png" alt="SIR & STYLE" style="height: 50px;">
+                </a>
+                <!-- Menu desktop -->
+                <div class="menu-desktop">
+                    <ul class="main-menu">
+                        <li><a th:href="@{/}">Home</a></li>
+                        <li><a th:href="@{/product}">Shop</a></li>
+                        <li><a th:href="@{/getshop}">Features</a></li>
+                        <li><a th:href="@{/getblog}">Blog</a></li>
+                        <li><a th:href="@{/getabout}">About</a></li>
+                        <li><a th:href="@{/getcontact}">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Icon header -->
+                <div class="wrap-icon-header flex-w flex-r-m h-full">
+                    <div class="flex-c-m h-full p-r-25 bor6">
+                        <div class="icon-header-item cl0 hov-cl1 trans-04 p-lr-11 icon-header-noti js-show-cart"
+                             data-notify="2">
+                            <i class="zmdi zmdi-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="flex-c-m h-full p-lr-19">
+                        <div class="icon-header-item cl0 hov-cl1 trans-04 p-lr-11 js-show-sidebar">
+                            <i class="zmdi zmdi-menu"></i>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Header Mobile (giữ nguyên) -->
+</header>
+
+<!-- Sidebar (giữ nguyên) -->
+<!-- Cart (giữ nguyên) -->
+
+<!-- Main Content -->
+<div layout:fragment="content">
+    <!-- Hero Slider -->
+    <div class="container mt-5">
+        <div id="poloCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://4menshop.com/images/thumbs/catalogues/ao-khoac-nam-14.png?t=1553985079"
+                         class="d-block w-100" alt="ÁO KHOÁC 1">
+                    <div class="carousel-caption">
+                        <h2>ÁO KHOÁC CỰC CHẤT</h2>
+                        <p>Khám phá bộ sưu tập mới nhất</p>
+                        <a href="/product" class="btn btn-custom">Shop Now</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://cdn.hstatic.net/files/1000253775/collection/2000x900_-_banner_nhom_tat_ca_sp_-_ao_khoac_1738acbf35ac4a32856233fdc5d5c8da_master.jpg"
+                         class="d-block w-100" alt="ÁO KHOÁC 2">
+                    <div class="carousel-caption">
+                        <h2>PHONG CÁCH & ĐẲNG CẤP</h2>
+                        <p>Thời trang nam cao cấp</p>
+                        <a href="/product" class="btn btn-custom">Khám Phá</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://karan.vn/public/storage/banner/org/ao-khoac-nam-banner-category-karan-viet-nam.webp"
+                         class="d-block w-100" alt="ÁO KHOÁC 3">
+                    <div class="carousel-caption">
+                        <h2>HÃY SỞ HỮU NGAY!</h2>
+                        <p>Ưu đãi đặc biệt</p>
+                        <a href="/product" class="btn btn-custom">Mua Ngay</a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#poloCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#poloCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section class="categories overflow-hidden py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold" style="color: var(--primary-color);">Danh Mục Sản Phẩm</h2>
+                <p class="lead" style="color: var(--text-light);">Khám phá các bộ sưu tập đa dạng</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="cat-item">
+                        <div class="image-holder">
+                            <img src="https://ktmart.vn/wp-content/uploads/2024/03/The-North-Face-Mens-Silvani-Anorak-Ski-Jacket-NF0A4QXE-ktmart-0-e1709801699307.jpg"
+                                 alt="ÁO KHOÁC NAM">
+                        </div>
+                        <div class="category-content">
+                            <div class="product-button">
+                                <a href="product?page=0&gender=1">ÁO KHOÁC NAM</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="cat-item">
+                        <div class="image-holder">
+                            <img src="https://ktmart.vn/wp-content/uploads/2024/03/The-North-Face-Mens-Silvani-Anorak-Ski-Jacket-NF0A4QXE-ktmart-0-e1709801699307.jpg"
+                                 alt="ÁO KHOÁC NAM">
+                        </div>
+                        <div class="category-content">
+                            <div class="product-button">
+                                <a href="product?page=0&gender=2">ÁO KHOÁC NỮ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="cat-item">
+                        <div class="image-holder">
+                            <img src="https://ktmart.vn/wp-content/uploads/2024/03/The-North-Face-Mens-Silvani-Anorak-Ski-Jacket-NF0A4QXE-ktmart-0-e1709801699307.jpg"
+                                 alt="ÁO KHOÁC NAM">
+                        </div>
+                        <div class="category-content">
+                            <div class="product-button">
+                                <a href="product?page=0&gender=3">PHỤ KIỆN</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Section -->
+    <section id="poloBanner" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#poloBanner" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#poloBanner" data-bs-slide-to="1"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://bom.so/tESeKq" class="d-block w-100" alt="ÁO KHOÁC NAM">
+                <div class="carousel-caption">
+                    <h2>ÁO KHOÁC NAM</h2>
+                    <p>Chống nước, chống gió, thời trang</p>
+                    <a href="product?page=0&gender=1" class="btn btn-custom">Mua ngay</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://bom.so/7sz1L1" class="d-block w-100" alt="ÁO KHOÁC NAM">
+                <div class="carousel-caption">
+                    <h2>THANH LỊCH & HIỆN ĐẠI</h2>
+                    <p>Phù hợp mọi hoàn cảnh</p>
+                    <a href="product?page=0&gender=1" class="btn btn-custom">Khám phá ngay</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#poloBanner" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#poloBanner" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </section>
+
+    <!-- Featured Products -->
+    <div class="sec-banner bg0 p-t-95 p-b-55">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold" style="color: white;">Sản Phẩm Nổi Bật</h2>
+                <p class="lead" style="color: rgba(255,255,255,0.9);">Xu hướng thời trang mới nhất</p>
+            </div>
+            <div class="row">
+                <div class="col-md-6 p-b-30 m-lr-auto">
+                    <div class="block1 wrap-pic-w">
+                        <img style="width: 100%; height: 500px; object-fit: cover;"
+                             th:src="@{/images/sp1nam.jpg}" alt="ÁO KHOÁC NAM">
+                        <a href="/product?page=0&gender=1"
+                           class="block1-txt ab-t-l s-full flex-col-l-sb p-lr-38 p-tb-34 trans-03">
+                            <div class="block1-txt-child1 flex-col-l">
+                                <span class="block1-name ltext-102 trans-04 p-b-8">Nam</span>
+                                <span class="block1-info stext-102 trans-04">New Trend 2024</span>
+                            </div>
+                            <div class="block1-txt-child2 p-b-4 trans-05">
+                                <div class="block1-link stext-101 cl0 trans-09">Mua sắm ngay</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 p-b-30 m-lr-auto">
+                    <div class="block1 wrap-pic-w">
+                        <img style="width: 100%; height: 500px; object-fit: cover;"
+                             th:src="@{/images/sp1nam.jpg}" alt="ÁO KHOÁC NAM">
+                        <a href="/product?page=0&gender=2"
+                           class="block1-txt ab-t-l s-full flex-col-l-sb p-lr-38 p-tb-34 trans-03">
+                            <div class="block1-txt-child1 flex-col-l">
+                                <span class="block1-name ltext-102 trans-04 p-b-8">Nam</span>
+                                <span class="block1-info stext-102 trans-04">Elegant Collection</span>
+                            </div>
+                            <div class="block1-txt-child2 p-b-4 trans-05">
+                                <div class="block1-link stext-101 cl0 trans-09">Mua sắm ngay</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="chatBubble" onclick="toggleChat()">
+        <i class="fa fa-comment"></i>
+    </div>
+
+    <div id="chatContainer">
+        <div id="chatHeader">
+            <span>SIR & STYLE Support</span>
+            <span style="cursor: pointer;" onclick="toggleChat()">✕</span>
+        </div>
+        <div id="chatWindow"></div>
+        <div id="inputArea">
+            <input type="text" id="userInput" placeholder="Nhập tin nhắn..." onkeypress="if(event.keyCode==13) sendMessage()" />
+            <button onclick="sendMessage()">
+                <i class="fa fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Back to Top Button -->
+<div class="btn-back-to-top" id="myBtn" onclick="scrollToTop()">
+        <span class="symbol-btn-back-to-top">
+            <i class="zmdi zmdi-chevron-up"></i>
+        </span>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="vendor/jquery/jquery-3.2.1.min.js"></script>
+<script src="vendor/animsition/js/animsition.min.js"></script>
+<script src="vendor/bootstrap/js/popper.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+<script src="vendor/select2/select2.min.js"></script>
+<script src="vendor/daterangepicker/moment.min.js"></script>
+<script src="vendor/daterangepicker/daterangepicker.js"></script>
+<script src="vendor/slick/slick.min.js"></script>
+<script src="js/slick-custom.js"></script>
+<script src="vendor/parallax100/parallax100.js"></script>
+<script src="vendor/MagnificPopup/jquery.magnific-popup.min.js"></script>
+<script src="vendor/isotope/isotope.pkgd.min.js"></script>
+<script src="vendor/sweetalert/sweetalert.min.js"></script>
+<script src="vendor/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+    // Chat functionality
+    let history = [
+        { role: "system", content: "Bạn là trợ lý của SIR & STYLE, chuyên tư vấn về thời trang nam cao cấp." },
+    ];
+
+    function toggleChat() {
+        const chat = document.getElementById('chatContainer');
+        chat.style.display = chat.style.display === 'none' || chat.style.display === '' ? 'flex' : 'none';
+    }
+
+    function appendMessage(message, sender) {
+        const chatWindow = document.getElementById('chatWindow');
+        const msg = document.createElement('div');
+        msg.classList.add('chat-bubble', sender === 'user' ? 'chat-user' : 'chat-bot');
+
+        if (sender === 'bot') {
+            msg.innerHTML = '<i class="fa fa-robot" style="margin-right: 8px;"></i>' + message;
+        } else {
+            msg.innerHTML = message + ' <i class="fa fa-user" style="margin-left: 8px;"></i>';
+        }
+
+        chatWindow.appendChild(msg);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function sendMessage() {
+        const userInputEl = document.getElementById("userInput");
+        const userMsg = userInputEl.value.trim();
+        if (!userMsg) return;
+
+        appendMessage(userMsg, 'user');
+        history.push({ role: "user", content: userMsg });
+        userInputEl.value = "";
+
+        // Simulate AI response (replace with actual API call)
+        setTimeout(() => {
+            const botReply = "Cảm ơn bạn đã quan tâm! Chúng tôi sẽ hỗ trợ bạn ngay.";
+            appendMessage(botReply, 'bot');
+            history.push({ role: "assistant", content: botReply });
+        }, 1000);
+    }
+
+    // Back to top button
+    window.onscroll = function() {
+        const btn = document.getElementById('myBtn');
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            btn.classList.add('show');
+        } else {
+            btn.classList.remove('show');
+        }
+    };
+
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    // Initialize animations
+    document.addEventListener("DOMContentLoaded", function() {
+        // Fade in categories on scroll
+        const catItems = document.querySelectorAll(".cat-item");
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.3 });
+
+        catItems.forEach(item => {
+            item.style.opacity = "0";
+            item.style.transform = "translateY(20px";
+            item.style.transition = "all 0.6s ease";
+            observer.observe(item);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    });
+
+    // Image zoom on hover
+    document.querySelectorAll('.image-holder').forEach(holder => {
+        holder.addEventListener('mousemove', (e) => {
+            const img = holder.querySelector('img');
+            const rect = holder.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width * 100;
+            const y = (e.clientY - rect.top) / rect.height * 100;
+            img.style.transformOrigin = `${x}% ${y}%`;
+        });
+    });
+</script>
+</body>
+</html>
